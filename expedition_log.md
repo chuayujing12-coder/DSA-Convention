@@ -1,0 +1,33 @@
+# Expedition Log
+
+| Date | Member | Problem or decision | AI/tool assistance used | Accepted, modified, or rejected? | Evidence and reason |
+|---|---|---|---|---|---|
+| [Date] | Member 3 | Selected an adjacency-list representation for the convention trail network. | ChatGPT | Accepted | Suitable for representing connections between locations and checking available routes. |
+| [Date] | Member 3 | Implemented insertion sort and merge sort for sorting location records. | ChatGPT | Modified | Reviewed the implementation and tested ascending and descending order. |
+| [Date] | Member 4 | Selected DFS, BFS and Dijkstra for route exploration and pathfinding. | ChatGPT | Accepted | Each algorithm provides a different way to explore or calculate routes. |
+| [Date] | Member 4 | Developed a Tkinter graphical user interface. | ChatGPT | Modified | Adjusted the layout, navigation and scrolling to improve usability. |
+| [Date] | Member 3 and 4 | Integrated the graph and pathfinding modules with trail-status management. | ChatGPT | Modified | Rebuilt the graph after changing trail status so route calculations use updated connections. |
+| [Date] | Member 1 and 2 | Prepared project documentation and organized testing evidence. | ChatGPT | Modified | Documentation was checked against the actual implemented application. |
+| [Date] | All members | Conducted application testing and performance comparisons. | Python testing and ChatGPT | Accepted | Checked application functions and compared sorting and searching performance. |
+
+## AI-use summary
+
+**1. Which parts were substantially shaped by AI assistance?**
+
+AI assistance was used during algorithm implementation, Python debugging, Tkinter GUI development, documentation preparation and explanation of data structures and algorithms.
+
+**2. Identify one AI suggestion that was incorrect, unsafe, inefficient, or unsuitable.**
+
+An initial GUI layout suggestion caused overlapping interface components because the main content frames were not organized correctly.
+
+**3. How did the team test and correct it?**
+
+The team tested the GUI, identified duplicated frames and incorrect parent-child relationships, then reorganized the layout and implemented a scrollable content area. The GUI was tested again after the correction.
+
+**4. Which core algorithms can each member trace without assistance?**
+
+The coding members should be able to explain the algorithms they implemented, including insertion sort, merge sort, linear search, binary search, DFS, BFS and Dijkstra. All members should understand the overall application workflow.
+
+**5. What human design decision most improved the final system?**
+
+The decision to provide a graphical interface alongside the original application functionality improved accessibility and made the system easier to navigate. Dynamic trail management also allows users to explore routes after trail conditions change.
