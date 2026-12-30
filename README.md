@@ -1,214 +1,168 @@
-# Fandom Convention Quest
+# Six Degrees of Anything: Fandom Convention Quest
 
-**Course:** BWS21103 – Data Structures and Algorithms  
-**Project:** Lost in the Wild  
-**Application theme:** Six Degrees of Anything – Fandom Convention Quest
+A graph-based adventure application that helps users explore a fandom convention, search and sort location records, and find routes between locations using different graph algorithms.
 
-## 1. Project Overview
+## Project at a Glance
 
-Fandom Convention Quest is a Python application that models a convention venue as a network of locations connected by trails. It helps users explore locations, organize and search location records, find routes, and manage trail availability.
+- **Course:** BWS21103 Data Structures and Algorithms
+- **Project:** Lost in the Wild
+- **Theme:** Fandom Convention Quest
+- **Team:** [Insert team members' names]
+- **Status:** Tested course project
 
-The venue is represented as an **undirected weighted graph**:
+![Fandom Convention Quest Dashboard](screenshots/Dashboard.png)
 
-- Each location is a vertex.
-- Each open trail is an edge between two locations.
-- Each trail stores distance, travel time, and danger score as its weights.
-- Closed trails are excluded from the active graph.
-- Locations remain in the graph even if they have no open connecting trails.
+## What the System Does
 
-The project demonstrates sorting, searching, graph traversal, shortest-path algorithms, CSV data handling, and algorithm performance measurement.
+Fandom Convention Quest simulates a convention environment where users navigate between different locations connected by trails.
 
-## 2. Main Features
+Users can explore location information, search for specific locations, sort location records, and find routes between destinations. The system also allows users to close or reopen trails to simulate changes in the available connections.
 
-### Dashboard
+The application provides the following features:
 
-Displays the current number of locations, trails, and open trails.
+1. **Dataset Management** – Load location and trail CSV files or generate new datasets containing 100, 1,000 or 10,000 locations.
+2. **Explore Locations** – Display available location records and their information.
+3. **Search and Sort** – Search location records using linear or binary search and organize records using insertion sort or merge sort.
+4. **Route Finder** – Explore reachable locations and find routes using DFS, BFS and Dijkstra's algorithm.
+5. **Trail Management** – Close or reopen trails and update the graph accordingly.
+6. **Performance Analysis** – Measure and compare the execution time of sorting and searching algorithms.
 
-### Dataset Management
+## Algorithms in Action
 
-Users can:
+| Algorithm | Purpose in Our Project |
+|---|---|
+| Insertion Sort | Sort location records using insertion sort. |
+| Merge Sort | Sort location records efficiently using divide and conquer. |
+| Linear Search | Find all exact matches by checking records sequentially. |
+| Binary Search | Find all exact matches in records sorted by the selected key. |
+| DFS | Explore locations reachable from a starting location. |
+| BFS | Find a route with the fewest connections (edges). |
+| Dijkstra | Find a minimum-cost route based on distance, travel time or danger score. |
 
-- Load a pair of existing location and trail CSV files.
-- Generate and load a matching dataset with **100, 1,000, or 10,000 locations**.
-- Generate both location and trail CSV files together.
+### Data Structures Used
 
-Generated datasets are saved in `data/generated/`. The generator uses a fixed random seed (`42`) by default to make the generated data reproducible. It creates twice as many trails as locations. The first `n - 1` trails form an open connected backbone; additional trails create alternative connections and may be open or closed.
+- **List:** Stores location records, trails and route results.
+- **Dictionary:** Stores record attributes and graph connections.
+- **Set:** Tracks visited locations.
+- **Stack:** Supports DFS traversal.
+- **Queue:** Supports BFS traversal.
+- **Priority Queue:** Supports Dijkstra's algorithm.
 
-### Explore Locations
+The convention trail network is represented using an undirected weighted adjacency list. Each open trail stores distance, travel time and danger score. Closed trails are excluded from the active graph.
 
-Displays the available location records.
+## How to Run
 
-### Search & Sort
+### Requirements
 
-Users can choose a field and algorithm to organize or search location records.
+- Python 3
+- Tkinter (normally included with standard Python installations)
 
-**Sorting algorithms**
+The project uses Python standard-library modules and does not require additional third-party packages.
 
-- Insertion Sort
-- Merge Sort
-- Ascending or descending order
+### Steps
 
-**Searching algorithms**
-
-- Linear Search
-- Binary Search
-
-The application displays the dataset size and measured execution time for each operation. Binary Search uses an ascending-sorted copy of the data; the preparation sort is performed before the search timer starts, so the displayed time measures the search operation rather than the sorting preparation.
-
-### Route Finder
-
-Users can select a starting location, destination, and route algorithm:
-
-- **DFS (Depth-First Search):** explores reachable locations using a stack.
-- **BFS (Breadth-First Search):** finds a route with the fewest edges in an unweighted graph.
-- **Dijkstra's Algorithm:** finds a minimum-cost route using distance, travel time, or danger score.
-
-### Trail Management
-
-Users can close or reopen a trail. After a trail status is changed, the graph is rebuilt so route-finding operations use the updated network.
-
-### Performance Analysis
-
-The application includes a performance comparison page for sorting and searching algorithms across different dataset sizes. The Search & Sort page also measures execution time when an operation is run.
-
-## 3. Algorithms and Time Complexity
-
-| Algorithm | Purpose | Time complexity |
-|---|---|---|
-| Insertion Sort | Sort location records | Best: `O(n)`; average/worst: `O(n²)` |
-| Merge Sort | Sort location records | `O(n log n)` |
-| Linear Search | Find all exact matches | `O(n)` |
-| Binary Search | Find exact matches in sorted data | `O(log n)` search; duplicate collection may add work for matching records |
-| DFS | Explore reachable vertices | `O(V + E)` |
-| BFS | Find a fewest-edge route | `O(V + E)` |
-| Dijkstra | Find a minimum-weight route | `O((V + E) log V)` with an adjacency list and heap-based priority queue |
-
-`n` is the number of location records, `V` is the number of graph vertices, and `E` is the number of open graph edges.
-
-## 4. Project Structure
-
-```text
-Student_Package/
-├── main_gui.py                 # Tkinter graphical application (main entry point)
-├── main.py                     # Console application
-├── dataset_generator.py        # Generates matching location and trail datasets
-├── data_loaderedit.py          # Loads and validates CSV data for the GUI
-├── graphedit.py                # Builds the graph and updates trail status
-├── sorting.py                  # Insertion Sort and Merge Sort
-├── searching.py                # Linear Search and Binary Search
-├── pathfindingedit.py          # DFS, BFS, and Dijkstra for the GUI
-├── data/
-│   ├── convention_locations.csv
-│   ├── convention_trails.csv
-│   └── generated/              # Generated datasets are saved here
-├── screenshots/                # Application screenshots
-├── design_document.md          # Design and implementation details
-└── README.md
-```
-
-The package also contains supporting or earlier versions of some modules. The GUI uses the `*edit.py` data-loading, graph, and pathfinding modules listed above, together with `sorting.py`, `searching.py`, and `dataset_generator.py`.
-
-## 5. Requirements
-
-- Python 3.10 or later is recommended.
-- Tkinter and the Python standard library.
-- No third-party Python packages are required for the main application.
-
-Tkinter is included with many standard Python installations. On some Linux distributions, it may need to be installed separately through the operating system's package manager.
-
-## 6. How to Run
-
-1. Extract the project package.
-2. Open a terminal or command prompt.
-3. Change directory to the `Student_Package` folder (the folder containing `main_gui.py`).
-4. Run:
+1. Download or clone the project repository.
+2. Extract the project ZIP file if necessary.
+3. Open the project folder in your Python IDE or terminal.
+4. Ensure that the `data` folder and the required CSV files are available.
+5. Run the graphical application:
 
 ```bash
 python main_gui.py
 ```
 
-If your system uses the `python3` command, run:
+6. The Fandom Convention Quest application will open. Select a feature from the navigation menu.
 
-```bash
-python3 main_gui.py
-```
+**Important:** Run the application from the project folder containing `main_gui.py` so that the relative project data structure remains accessible.
 
-The application loads the default files `data/convention_locations.csv` and `data/convention_trails.csv` when it starts.
+## Dataset Generation
 
-## 7. Generating a Dataset
+The project includes a dataset generator in `dataset_generator.py`.
 
-1. Open **Dataset Management** from the navigation panel.
-2. Select `100`, `1000`, or `10000` from the dataset-size list.
-3. Click **Generate & Load**.
-4. The application generates both CSV files in `data/generated/`, validates them, builds the graph, and loads the new dataset into the application.
-5. Check the Dashboard to see the updated location, trail, and open-trail counts.
+The `generate_dataset()` function generates matching location and trail CSV files for three supported dataset sizes.
 
-The generated filenames follow this pattern:
+| Dataset size | Number of locations | Number of trails |
+|---:|---:|---:|
+| Small | 100 | 200 |
+| Medium | 1,000 | 2,000 |
+| Large | 10,000 | 20,000 |
+
+The generator uses a fixed random seed by default to produce reproducible datasets.
+
+The first set of trails creates an open connected backbone. Additional trails provide alternative connections and may be open or closed.
+
+Generated files are saved in:
 
 ```text
-data/generated/locations_100.csv
-data/generated/trails_100.csv
+data/generated/
 ```
 
-The number in the filenames changes according to the selected dataset size.
+Example filenames:
 
-The generator can also be called from Python:
-
-```python
-from dataset_generator import generate_dataset
-
-locations_file, trails_file = generate_dataset(100, seed=42)
-print(locations_file)
-print(trails_file)
+```text
+locations_100.csv
+trails_100.csv
+locations_1000.csv
+trails_1000.csv
+locations_10000.csv
+trails_10000.csv
 ```
 
-The accepted sizes are `100`, `1000`, and `10000`.
+Users can generate and load a dataset through the Dataset Management page.
 
-## 8. CSV Data Format
+## Results and Evidence
 
-### Location CSV
+The application includes performance measurements for comparing sorting and searching algorithms.
 
-The location file must contain these columns:
+Execution time is measured using Python's `time.perf_counter()`.
 
-| Column | Description | Expected value |
+The performance experiment compares:
+
+- Insertion Sort and Merge Sort.
+- Linear Search and Binary Search.
+- Dataset sizes of 100, 1,000 and 10,000 records.
+
+### Performance Findings
+
+[Insert actual measured results, including the algorithm, dataset size and execution time with units.]
+
+### Functional Testing
+
+[Insert evidence of a route changing after a trail is closed or reopened.]
+
+### Screenshots
+
+- [Dashboard](screenshots/Dashboard.png)
+- [Location Display](screenshots/Display.png)
+- [Search and Sort](screenshots/Search&sort.png)
+- [Route Finder](screenshots/Route_finder.png)
+- [Trail Management](screenshots/Trail_management.png)
+- [Performance Analysis](screenshots/performance_analysis.png)
+
+## Individual Contributions
+
+| Member | Contribution | Evidence |
 |---|---|---|
-| `location_id` | Unique location identifier | Text |
-| `name` | Location name | Text |
-| `type` | Location category | Text |
-| `elevation` | Location elevation value | Integer |
-| `risk_level` | Risk level | Integer |
-| `supplies` | Available supplies separated by `\|` | Text; use `none` if empty |
+| Member 1: [Name] | [Describe actual documentation and project responsibilities.] | [Insert evidence or file reference] |
+| Member 2: [Name] | [Describe actual documentation and project responsibilities.] | [Insert evidence or file reference] |
+| Member 3: [Name] | [Describe actual programming and testing responsibilities.] | [Insert evidence or file reference] |
+| Member 4: [Name] | [Describe actual programming and integration responsibilities.] | [Insert evidence or file reference] |
 
-### Trail CSV
+## AI Use and Acknowledgements
 
-The trail file must contain these columns:
+AI assistance, including ChatGPT, was used during parts of the project for algorithm implementation guidance, debugging, graphical interface development and documentation preparation.
 
-| Column | Description | Expected value |
-|---|---|---|
-| `source` | Starting location ID | Must match a location ID |
-| `destination` | Connected location ID | Must match a location ID |
-| `distance` | Trail distance | Non-negative number |
-| `travel_time` | Estimated travel time | Non-negative number |
-| `danger_score` | Trail danger score | Non-negative number |
-| `status` | Trail availability | `open` or `closed` |
+The team reviewed, modified and tested the suggested implementations. For example, an initial GUI layout caused overlapping components. The team identified the layout issue, reorganized the interface and tested the corrected version.
 
-When loading a dataset, select both CSV files. The location and trail files should belong to the same dataset, and every trail endpoint should refer to a location in the location file.
+All team members remain responsible for understanding the integrated system, explaining the implemented algorithms and verifying the correctness of the final application.
 
-## 9. Performance Measurement Notes
+Further details of project decisions and AI assistance are recorded in:
 
-Execution time is measured with Python's `time.perf_counter()`, which is suitable for measuring short elapsed-time intervals. Results can vary between runs because of hardware, background processes, Python runtime conditions, and dataset characteristics.
+[Read the Expedition Log](expedition_log.md)
 
-For a fair comparison:
+[Read the Design Document](design_document.md)
 
-- Use the same dataset when comparing algorithms.
-- Keep the search field and target value consistent when comparing search methods.
-- Binary Search must receive data sorted by the same key in ascending order.
-- Consider running an experiment more than once and comparing the results rather than relying on one very short timing measurement.
+---
 
-## 10. Screenshots
-
-Application screenshots are available in the `screenshots/` folder, including the dashboard, route finder, trail management, and Search & Sort pages.
-
-## 11. Learning Outcomes
-
-Through this project, the application demonstrates how data structures and algorithms can be applied to a practical location-network problem. It combines record processing with graph-based route exploration and shows how algorithm choices affect performance as dataset size increases.
+**BWS21103 Data Structures and Algorithms**  
+**Six Degrees of Anything: Fandom Convention Quest**
