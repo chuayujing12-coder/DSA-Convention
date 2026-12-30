@@ -1,0 +1,16 @@
+location_id,name,type,elevation,risk_level,supplies
+L01,Main Entrance,entrance,0,1,information|water
+L02,Registration Counter,registration,0,1,passes|information
+L03,Anime Exhibition Hall,exhibition,1,2,information|water
+L04,Food Court,food_court,0,1,food|water
+L05,Information Counter,information,0,1,maps|first_aid|radio
+L06,Cosplay Competition Stage,stage,1,3,microphone|first_aid
+L07,Artist Alley,market,1,2,art_supplies|water
+L08,Medical Centre,medical,0,1,first_aid|water
+L09,Merchandise Zone,market,0,2,merchandise|water|information
+L10,Gaming Arena,gaming,2,3,power|water
+L11,Photography Zone,photo_zone,1,2,lighting|props
+L12,Workshop Room,workshop,1,2,materials|first_aid
+L13,VIP Lounge,lounge,2,2,seating|water|first_aid
+L14,Main Exit,exit,0,1,information|first_aid
+L15,Restricted Storage Room,restricted,1,5,none
