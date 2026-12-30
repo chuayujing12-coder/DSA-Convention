@@ -5,7 +5,7 @@
 
 ## Team
 
-- Member 1: [Name]
+- Member 1: [CHUA YU JING]
 - Member 2: [Name]
 - Member 3: [Name]
 - Member 4: [Name]
