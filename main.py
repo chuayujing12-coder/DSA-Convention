@@ -23,8 +23,8 @@ from sorting import sort_records
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 
-LOCATIONS_FILE = DATA_DIR / "locations.csv"
-TRAILS_FILE = DATA_DIR / "trails.csv"
+LOCATIONS_FILE = DATA_DIR / "convention_locations.csv"
+TRAILS_FILE = DATA_DIR / "convention_trails.csv"
 
 
 
