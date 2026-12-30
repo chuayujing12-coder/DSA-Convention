@@ -6,8 +6,8 @@ do not cover every declared edge case. Run with: python public_checker.py
 
 import unittest
 
-from graphedit import build_graph, update_trail_status
-from pathfindingedit import bfs_shortest_path, dfs, dijkstra, path_cost
+from graph import build_graph, update_trail_status
+from pathfinding import bfs_shortest_path, dfs, dijkstra, path_cost
 from searching import binary_search, linear_search
 from sorting import sort_records
 
