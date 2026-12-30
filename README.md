@@ -30,7 +30,7 @@ The application provides the following features:
 ## Algorithms in Action
 
 | Algorithm | Purpose in Our Project |
-|---:|---:|---:|
+|---|---|---|
 | Insertion Sort | Sort location records using insertion sort. |
 | Merge Sort | Sort location records efficiently using divide and conquer. |
 | Linear Search | Find all exact matches by checking records sequentially. |
