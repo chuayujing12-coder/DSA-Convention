@@ -30,7 +30,6 @@ The application provides the following features:
 ## Algorithms in Action
 
 | Algorithm | Purpose in Our Project |
-|---|---|
 | Insertion Sort | Sort location records using insertion sort. |
 | Merge Sort | Sort location records efficiently using divide and conquer. |
 | Linear Search | Find all exact matches by checking records sequentially. |
@@ -82,7 +81,6 @@ The project includes a dataset generator in `dataset_generator.py`.
 The `generate_dataset()` function generates matching location and trail CSV files for three supported dataset sizes.
 
 | Dataset size | Number of locations | Number of trails |
-|---:|---:|---:|
 | Small | 100 | 200 |
 | Medium | 1,000 | 2,000 |
 | Large | 10,000 | 20,000 |
