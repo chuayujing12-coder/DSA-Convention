@@ -4,9 +4,9 @@ from tkinter import ttk, messagebox, filedialog
 from pathlib import Path
 import time
 
-from data_loaderedit import load_locations, load_trails
-from graphedit import build_graph, update_trail_status
-from pathfindingedit import dfs, bfs_shortest_path, dijkstra
+from data_loader import load_locations, load_trails
+from graph import build_graph, update_trail_status
+from pathfinding import dfs, bfs_shortest_path, dijkstra
 from sorting import sort_records
 from searching import linear_search, binary_search
 from dataset_generator import generate_dataset
