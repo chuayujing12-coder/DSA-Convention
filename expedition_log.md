@@ -2,13 +2,13 @@
 
 | Date | Member | Problem or decision | AI/tool assistance used | Accepted, modified, or rejected? | Evidence and reason |
 |---|---|---|---|---|---|
-| [Date] | Member 3 | Selected an adjacency-list representation for the convention trail network. | ChatGPT | Accepted | Suitable for representing connections between locations and checking available routes. |
-| [Date] | Member 3 | Implemented insertion sort and merge sort for sorting location records. | ChatGPT | Modified | Reviewed the implementation and tested ascending and descending order. |
-| [Date] | Member 4 | Selected DFS, BFS and Dijkstra for route exploration and pathfinding. | ChatGPT | Accepted | Each algorithm provides a different way to explore or calculate routes. |
-| [Date] | Member 4 | Developed a Tkinter graphical user interface. | ChatGPT | Modified | Adjusted the layout, navigation and scrolling to improve usability. |
-| [Date] | Member 3 and 4 | Integrated the graph and pathfinding modules with trail-status management. | ChatGPT | Modified | Rebuilt the graph after changing trail status so route calculations use updated connections. |
-| [Date] | Member 1 and 2 | Prepared project documentation and organized testing evidence. | ChatGPT | Modified | Documentation was checked against the actual implemented application. |
-| [Date] | All members | Conducted application testing and performance comparisons. | Python testing and ChatGPT | Accepted | Checked application functions and compared sorting and searching performance. |
+| [19/12/2026] | Member 3 | Selected an adjacency-list representation for the convention trail network. | ChatGPT | Accepted | Suitable for representing connections between locations and checking available routes. |
+| [21/12/2026] | Member 3 | Implemented insertion sort and merge sort for sorting location records. | ChatGPT | Modified | Reviewed the implementation and tested ascending and descending order. |
+| [21/12/2026] | Member 4 | Selected DFS, BFS and Dijkstra for route exploration and pathfinding. | ChatGPT | Accepted | Each algorithm provides a different way to explore or calculate routes. |
+| [25/12/2026] | Member 3 and 4 | Integrated the graph and pathfinding modules with trail-status management. | ChatGPT | Modified | Rebuilt the graph after changing trail status so route calculations use updated connections. |
+| [26/12/2026] | Member 4 | Developed a Tkinter graphical user interface. | ChatGPT | Modified | Adjusted the layout, navigation and scrolling to improve usability. |
+| [30/12/2026] | Member 1 and 2 | Prepared project documentation and organized testing evidence. | ChatGPT | Modified | Documentation was checked against the actual implemented application. |
+| [31/12/2026] | All members | Conducted application testing and performance comparisons. | Python testing and ChatGPT | Accepted | Checked application functions and compared sorting and searching performance. |
 
 ## AI-use summary
 
