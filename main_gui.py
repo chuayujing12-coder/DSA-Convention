@@ -222,6 +222,230 @@ def page_title(title, description):
 # -----------------------------
 # Graph visualization function
 # -----------------------------
+
+def draw_network_graph(canvas):
+    """Draw the convention network using a force-directed layout."""
+
+    canvas.delete("all")
+
+    width = canvas.winfo_width()
+    height = canvas.winfo_height()
+
+    if width < 100 or height < 100:
+        return
+
+    if not locations:
+        canvas.create_text(
+            width / 2,
+            height / 2,
+            text="No locations available.",
+            font=("Arial", 14),
+            fill=TEXT
+        )
+        return
+
+    location_ids = [loc["location_id"] for loc in locations]
+    total = len(location_ids)
+
+    margin = 45
+    usable_width = max(1, width - margin * 2)
+    usable_height = max(1, height - margin * 2)
+
+    center_x = width / 2
+    center_y = height / 2
+
+    positions = {}
+
+    # For large datasets, use a grid to avoid expensive calculations.
+    if total > 250:
+
+        columns = math.ceil(math.sqrt(total))
+        spacing_x = usable_width / max(1, columns - 1)
+        rows = math.ceil(total / columns)
+        spacing_y = usable_height / max(1, rows - 1)
+
+        for index, location_id in enumerate(location_ids):
+            row = index // columns
+            column = index % columns
+
+            positions[location_id] = (
+                margin + column * spacing_x,
+                margin + row * spacing_y
+            )
+
+    else:
+        # Step 1: Give every location an initial circular position.
+        radius = min(usable_width, usable_height) * 0.35
+
+        for index, location_id in enumerate(location_ids):
+
+            angle = (
+                2 * math.pi * index / total
+                - math.pi / 2
+            )
+
+            positions[location_id] = (
+                center_x + radius * math.cos(angle),
+                center_y + radius * math.sin(angle)
+            )
+
+        # Step 2: Calculate force-directed positions.
+        area = usable_width * usable_height
+        ideal_distance = math.sqrt(area / total)
+
+        iterations = 80
+
+        for iteration in range(iterations):
+
+            forces = {
+                location_id: [0.0, 0.0]
+                for location_id in location_ids
+            }
+
+            # Repulsion: push every pair of nodes apart.
+            for i in range(total):
+
+                first = location_ids[i]
+                x1, y1 = positions[first]
+
+                for j in range(i + 1, total):
+
+                    second = location_ids[j]
+                    x2, y2 = positions[second]
+
+                    dx = x1 - x2
+                    dy = y1 - y2
+
+                    distance = math.sqrt(dx * dx + dy * dy)
+
+                    if distance < 0.01:
+                        distance = 0.01
+                        dx = 0.01
+
+                    force = (
+                        ideal_distance * ideal_distance
+                        / (distance * distance)
+                    )
+
+                    fx = dx / distance * force
+                    fy = dy / distance * force
+
+                    forces[first][0] += fx
+                    forces[first][1] += fy
+
+                    forces[second][0] -= fx
+                    forces[second][1] -= fy
+
+            # Attraction: pull connected locations together.
+            for source in graph:
+
+                for destination in graph[source]:
+
+                    if source >= destination:
+                        continue
+
+                    x1, y1 = positions[source]
+                    x2, y2 = positions[destination]
+
+                    dx = x2 - x1
+                    dy = y2 - y1
+
+                    distance = math.sqrt(dx * dx + dy * dy)
+
+                    if distance < 0.01:
+                        continue
+
+                    force = distance / ideal_distance
+
+                    fx = dx / distance * force
+                    fy = dy / distance * force
+
+                    forces[source][0] += fx
+                    forces[source][1] += fy
+
+                    forces[destination][0] -= fx
+                    forces[destination][1] -= fy
+
+            # Step 3: Move nodes and gently pull them towards the centre.
+            temperature = 8 * (1 - iteration / iterations)
+
+            for location_id in location_ids:
+
+                x, y = positions[location_id]
+
+                fx, fy = forces[location_id]
+
+                # Centre gravity
+                fx += (center_x - x) * 0.01
+                fy += (center_y - y) * 0.01
+
+                force_length = math.sqrt(fx * fx + fy * fy)
+
+                if force_length > 0:
+                    movement = min(force_length, temperature)
+
+                    x += fx / force_length * movement
+                    y += fy / force_length * movement
+
+                # Keep nodes inside the canvas.
+                x = max(margin, min(width - margin, x))
+                y = max(margin, min(height - margin, y))
+
+                positions[location_id] = (x, y)
+
+    # Step 4: Draw open trails behind the nodes.
+    drawn_trails = set()
+
+    for source in graph:
+
+        for destination in graph[source]:
+
+            trail_key = frozenset((source, destination))
+
+            if trail_key in drawn_trails:
+                continue
+
+            drawn_trails.add(trail_key)
+
+            x1, y1 = positions[source]
+            x2, y2 = positions[destination]
+
+            canvas.create_line(
+                x1, y1, x2, y2,
+                fill="#94A3B8",
+                width=2
+            )
+
+    # Step 5: Draw all locations, including isolated locations.
+    for location in locations:
+
+        location_id = location["location_id"]
+        name = location["name"]
+
+        x, y = positions[location_id]
+
+        if graph[location_id]:
+            node_color = TEAL
+        else:
+            node_color = "#94A3B8"
+
+        canvas.create_oval(
+            x - 18, y - 18,
+            x + 18, y + 18,
+            fill=node_color,
+            outline=NAVY,
+            width=2
+        )
+
+        canvas.create_text(
+            x,
+            y + 30,
+            text=f"{location_id} - {name}",
+            font=("Arial", 8),
+            fill=TEXT,
+            width=120
+        )
+
 # -----------------------------
 # Dataset management page
 # -----------------------------
