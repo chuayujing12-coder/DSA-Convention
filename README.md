@@ -7,7 +7,7 @@ A graph-based adventure application that helps users explore a fandom convention
 - **Course:** BWS21103 Data Structures and Algorithms
 - **Project:** Lost in the Wild
 - **Theme:** Fandom Convention Quest
-- **Team:** [Insert team members' names]
+- **Team:** Group 6
 - **Status:** Tested course project
 
 ![Fandom Convention Quest Dashboard](screenshots/Dashboard.png)
