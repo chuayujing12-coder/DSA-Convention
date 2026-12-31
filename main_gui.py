@@ -222,8 +222,11 @@ def page_title(title, description):
 # -----------------------------
 # Graph visualization function
 # -----------------------------
-
-def draw_network_graph(canvas, on_node_click=None,highlighted_path=None):
+def draw_network_graph(
+    canvas,
+    on_node_click=None,
+    highlighted_path=None
+):
     """Draw the convention network using a force-directed layout."""
 
     canvas.delete("all")
@@ -400,9 +403,9 @@ def draw_network_graph(canvas, on_node_click=None,highlighted_path=None):
                 for i in range(len(highlighted_path) - 1):
                     route_edges.add(
                         frozenset((
-                            highlighted_path[i],
-                            highlighted_path[i + 1]
-                        ))
+                highlighted_path[i],
+                highlighted_path[i + 1]
+                ))
                     )
 
             # Draw open trails behind the nodes.
@@ -433,6 +436,7 @@ def draw_network_graph(canvas, on_node_click=None,highlighted_path=None):
                         fill=line_color,
                         width=line_width
                     )
+
     # Step 5: Draw all locations, including isolated locations.
     for location in locations:
 
@@ -455,7 +459,7 @@ def draw_network_graph(canvas, on_node_click=None,highlighted_path=None):
                 if highlighted_path and location_id in highlighted_path
                 else NAVY
             ),
-            width=4 if highlighted_path and location_id in highlighted_path else 2,,
+            width=4 if highlighted_path and location_id in highlighted_path else 2,
             tags=("location_node", f"node_{location_id}")
         )
 
@@ -920,32 +924,32 @@ def show_search_sort():
         font=("Consolas", 10)
     )
     output.pack(fill="both", expand=True, padx=20, pady=15)
-
-                # Graph showing the selected route
-            route_canvas = tk.Canvas(
+    
+    # Graph showing the selected route
+    route_canvas = tk.Canvas(
     main_area,
     height=400,
     bg="#F8FAFC",
     highlightthickness=1,
     highlightbackground="#D5DDE5"
-            )
-            route_canvas.pack(
+    )
+    route_canvas.pack(
     fill="both",
     expand=True,
-                padx=20,
-                pady=10
-            )
+    padx=20,
+    pady=10
+    )
 
-            # Store the current route for canvas resizing.
-            current_path = []
+    # Store the current route for canvas resizing.
+    current_path = []
 
-            route_canvas.bind(
-                "<Configure>",
-                    lambda event: draw_network_graph(
-                    route_canvas,
-                    highlighted_path=current_path
-                )
-            )
+    route_canvas.bind(
+    "<Configure>",
+    lambda event: draw_network_graph(
+        route_canvas,
+        highlighted_path=current_path
+    )
+    )
 
     # Sorting function
     def run_sort():
@@ -974,7 +978,7 @@ def show_search_sort():
             current_path.clear()
 
         draw_network_graph(
-            route_canvas,
+    route_canvas,
     highlighted_path=current_path
         )
 
@@ -1602,6 +1606,7 @@ def draw_comparison_chart(parent, title, first_name, second_name,
         250, 245, text=second_name,
         anchor="w", font=("Arial", 8)
     )
+    
 
 navigation_button("Dashboard", show_home)
 navigation_button("Graph Visualization", show_graph_visualization)
@@ -1614,3 +1619,4 @@ navigation_button("Dataset Management", show_dataset_management)
 
 show_home()
 root.mainloop()
+
