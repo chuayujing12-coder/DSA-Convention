@@ -105,16 +105,14 @@ The following screenshots provide evidence of the application's functionality.
 
 | Figure | Description |
 |---|---|
-| Figure 1 | Main dashboard showing application statistics |
-| Figure 2 | Location records displayed in the GUI |
-| Figure 3 | Sorting and searching functionality |
-| Figure 4 | DFS and BFS route exploration |
-| Figure 5 | Dijkstra route calculation |
-| Figure 6 | Trail status management |
-| Figure 7 | Performance analysis tables and charts |
-| Figure 8 | Console application and menu |
+|- [Dashboard](screenshots/Dashboard.png)| Main dashboard showing application statistics |
+| - [Location Display](screenshots/Display.png)| Location records displayed in the GUI |
+|- [Search and Sort](screenshots/Search&Sort.png)| Sorting and searching functionality |
+|- [Route Finder](screenshots/RouteFinder.png)| DFS and BFS route exploration |
+|- [Route Finder](screenshots/RouteFinder.png)| Dijkstra route calculation |
+|- [Trail Management](screenshots/Trail_Management.png)| Trail status management |
+| - [Performance Analysis](screenshots/Analysis.png)| Performance analysis tables and charts |
 
-*Insert the corresponding screenshots below each figure description.*
 
 ## 8. Conclusion
 
