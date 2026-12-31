@@ -241,7 +241,6 @@ def draw_network_graph(canvas, on_node_click=None):
             text="No locations available.",
             font=("Arial", 14),
             fill=TEXT,
-            tags=("location_node", f"node_{location_id}")
         )
         return
 
@@ -446,7 +445,8 @@ def draw_network_graph(canvas, on_node_click=None):
             text=f"{location_id} - {name}",
             font=("Arial", 8),
             fill=TEXT,
-            width=120
+            width=120,
+            tags=("location_node", f"node_{location_id}")
         )
         # Make the location clickable
         if on_node_click:
