@@ -1344,7 +1344,7 @@ def draw_comparison_chart(parent, title, first_name, second_name,
     )
 
 navigation_button("Dashboard", show_home)
-
+navigation_button("Graph Visualization", show_graph_visualization)
 navigation_button("Performance Analysis", show_performance)
 navigation_button("Dataset Management", show_dataset_management)
 
