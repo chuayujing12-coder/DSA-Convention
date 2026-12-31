@@ -260,23 +260,10 @@ Three dataset sizes are used: 100, 1,000 and 10,000 records.
 
 Execution time and key accesses are measured to examine how algorithm performance changes as dataset size increases.
 
+
 ## 7. Team Responsibilities
 
-The project development responsibilities were divided among four team members according to the main system modules and functionalities. Each member was assigned specific programming tasks to support the development of the Fandom Convention Quest application.
 
-| Member | Main Responsibility | Assigned Tasks | Python Files |
-|---|---|---|---|
-| Member 1: AHMAD HAFIZULAZMI BIN HASHIM | Data Loading and Dataset Generation | Develop the data loading module to read location and trail information from CSV files. Implement the dataset generator to create datasets containing 100, 1,000 and 10,000 locations for testing and performance experiments. | `data_loader.py`, `dataset_generator.py` |
-| Member 2: MUHAMMAD HAKIMI BIN ZULFAHMI | Sorting and Searching Algorithms | Implement Insertion Sort and Merge Sort to organize location records. Develop Linear Search and Binary Search to retrieve matching location records. Test the algorithms and compare their performance using different dataset sizes. | `sorting.py`, `searching.py` |
-| Member 3: MUHAMMAD ANIQ ILYAS BIN MOHAMMED YUSSOP | Graph Representation and Pathfinding Algorithms | Design and implement the undirected weighted adjacency-list graph. Develop Depth-First Search (DFS), Breadth-First Search (BFS) and Dijkstra's algorithm. Support different route optimization criteria, including distance, travel time and danger score. | `graph.py`, `pathfinding.py` |
-| Member 4: CHUA YU JING | Graphical User Interface and System Integration | Develop the Tkinter graphical user interface and integrate the system modules. Implement the application pages and user interactions, including Dashboard, Graph Visualization, Dataset Management, Explore Locations, Search and Sort, Route Finder, Trail Management and Performance Analysis. | `main_gui.py`, `main.py` |
-
-### Team Collaboration
-
-Although the programming responsibilities were divided among individual members, the development of the application required collaboration and integration between the modules.
-
-- **Module Integration:** The team combined the data loading, sorting, searching, graph and pathfinding modules into the application.
-- **Testing and Debugging:** Members participated in checking application functionality, identifying errors and verifying the correctness of the implemented algorithms.
 - **Performance Evaluation:** The team conducted experiments using different dataset sizes to compare sorting and searching algorithm performance.
 - **Documentation:** Team members contributed to preparing and reviewing the project documentation, including the Design Document, Testing Document, README and Expedition Log.
 
