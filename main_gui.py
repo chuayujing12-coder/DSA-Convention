@@ -223,7 +223,7 @@ def page_title(title, description):
 # Graph visualization function
 # -----------------------------
 
-def draw_network_graph(canvas):
+def draw_network_graph(canvas, on_node_click=None):
     """Draw the convention network using a force-directed layout."""
 
     canvas.delete("all")
@@ -434,8 +434,10 @@ def draw_network_graph(canvas):
             x + 18, y + 18,
             fill=node_color,
             outline=NAVY,
-            width=2
+            width=2,
+            tags=("location_node", f"node_{location_id}")
         )
+
 
         canvas.create_text(
             x,
@@ -445,6 +447,14 @@ def draw_network_graph(canvas):
             fill=TEXT,
             width=120
         )
+        # Make the location clickable
+        if on_node_click:
+            canvas.tag_bind(
+                f"node_{location_id}",
+                "<Button-1>",
+                lambda event, selected_id=location_id:
+                    on_node_click(selected_id)
+            )
 
 # -----------------------------
 # Dataset management page
@@ -700,6 +710,68 @@ def show_graph_visualization():
         fg=TEXT
     )
     info_label.pack(anchor="w", padx=20, pady=10)
+    
+    # Location details panel
+details_label = tk.Label(
+    main_area,
+    text="Click a location on the graph to view its details.",
+    font=("Arial", 10),
+    bg=WHITE,
+    fg=TEXT,
+    justify="left",
+    anchor="w",
+    wraplength=900,
+    padx=12,
+    pady=10
+)
+details_label.pack(fill="x", padx=20, pady=5)
+
+
+def show_location_details(location_id):
+
+    # Find the selected location
+    selected_location = None
+
+    for location in locations:
+        if location["location_id"] == location_id:
+            selected_location = location
+            break
+
+    if selected_location is None:
+        return
+
+    # Get its direct connections
+    connections = graph[location_id]
+
+    details = (
+        f"Location: {selected_location['name']}\n"
+        f"Location ID: {location_id}\n"
+        f"Open Connections: {len(connections)}\n"
+    )
+
+    if connections:
+        details += "\nConnected Locations:\n"
+
+        for neighbour, edge in connections.items():
+
+            neighbour_name = neighbour
+
+            for location in locations:
+                if location["location_id"] == neighbour:
+                    neighbour_name = location["name"]
+                    break
+
+            details += (
+                f"\n• {neighbour_name} ({neighbour})\n"
+                f"  Distance: {edge['distance']}\n"
+                f"  Travel Time: {edge['travel_time']}\n"
+                f"  Danger Score: {edge['danger_score']}\n"
+            )
+
+    else:
+        details += "\nThis location has no open connections."
+
+    details_label.config(text=details)
 
     # Create a separate canvas for the graph
     graph_canvas = tk.Canvas(
@@ -720,7 +792,10 @@ def show_graph_visualization():
     # Redraw the graph when the canvas size changes
     graph_canvas.bind(
         "<Configure>",
-        lambda event: draw_network_graph(graph_canvas)
+        lambda event: draw_network_graph(
+            graph_canvas,
+            show_location_details
+        )
     )
 
     # Legend
