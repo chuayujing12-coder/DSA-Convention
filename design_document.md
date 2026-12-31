@@ -16,13 +16,14 @@ The application is divided into several Python modules. Each module has a specif
 
 | Module | Responsibility |
 |---|---|
+| `main_gui.py` | Provides a graphical user interface using Tkinter. |
 | `main.py` | Runs the console application and displays the main menu. |
 | `data_loader.py` | Loads location and trail information from CSV files and validates the data. |
 | `sorting.py` | Implements insertion sort and merge sort for sorting location records. |
 | `searching.py` | Implements linear search and binary search for finding location records. |
 | `graph.py` | Constructs the graph using an adjacency list and manages trail status updates. |
 | `pathfinding.py` | Implements DFS, BFS, Dijkstra and path-cost calculation. |
-| `main_gui.py` | Provides a graphical user interface using Tkinter. |
+
 
 The data is first loaded from the CSV files through `data_loader.py`. The location and trail records are then passed to `graph.py` to construct the graph.
 
@@ -69,8 +70,8 @@ Example:
 
 The actual records are stored in two CSV files:
 
-- `locations.csv`: Stores location information.
-- `trails.csv`: Stores connections and travel information between locations.
+- `Convention_locations.csv`: Stores location information.
+- `Convention_trails.csv`: Stores connections and travel information between locations.
 
 Using dictionaries allows the application to access individual attributes through meaningful keys. Lists are used to store multiple records and support sorting, searching and graph construction.
 
