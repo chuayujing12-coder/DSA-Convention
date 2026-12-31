@@ -240,7 +240,8 @@ def draw_network_graph(canvas, on_node_click=None):
             height / 2,
             text="No locations available.",
             font=("Arial", 14),
-            fill=TEXT
+            fill=TEXT,
+            tags=("location_node", f"node_{location_id}")
         )
         return
 
@@ -712,66 +713,66 @@ def show_graph_visualization():
     info_label.pack(anchor="w", padx=20, pady=10)
     
     # Location details panel
-details_label = tk.Label(
-    main_area,
-    text="Click a location on the graph to view its details.",
-    font=("Arial", 10),
-    bg=WHITE,
-    fg=TEXT,
-    justify="left",
-    anchor="w",
-    wraplength=900,
-    padx=12,
-    pady=10
-)
-details_label.pack(fill="x", padx=20, pady=5)
+    details_label = tk.Label(
+        main_area,
+        text="Click a location on the graph to view its details.",
+        font=("Arial", 10),
+        bg=WHITE,
+        fg=TEXT,
+        justify="left",
+        anchor="w",
+        wraplength=900,
+        padx=12,
+        pady=10
+    )
+    details_label.pack(fill="x", padx=20, pady=5)
 
 
-def show_location_details(location_id):
+    def show_location_details(location_id):
 
     # Find the selected location
-    selected_location = None
+        selected_location = None
 
-    for location in locations:
-        if location["location_id"] == location_id:
-            selected_location = location
-            break
+        for location in locations:
+            if location["location_id"] == location_id:
+                selected_location = location
+                break
 
-    if selected_location is None:
-        return
+        if selected_location is None:
+            return
 
-    # Get its direct connections
-    connections = graph[location_id]
+        # Get its direct connections
+        connections = graph[location_id]
 
-    details = (
-        f"Location: {selected_location['name']}\n"
-        f"Location ID: {location_id}\n"
-        f"Open Connections: {len(connections)}\n"
-    )
+        details = (
+            f"Location: {selected_location['name']}\n"
+            f"Location ID: {location_id}\n"
+            f"Open Connections: {len(connections)}\n"
+        )
 
-    if connections:
-        details += "\nConnected Locations:\n"
+        if connections:
+            details += "\nConnected Locations:\n"
 
-        for neighbour, edge in connections.items():
+            for neighbour, edge in connections.items():
 
-            neighbour_name = neighbour
+                neighbour_name = neighbour
 
-            for location in locations:
-                if location["location_id"] == neighbour:
-                    neighbour_name = location["name"]
-                    break
+                for location in locations:
+                    if location["location_id"] == neighbour:
+                        neighbour_name = location["name"]
+                        break
 
-            details += (
-                f"\n• {neighbour_name} ({neighbour})\n"
-                f"  Distance: {edge['distance']}\n"
-                f"  Travel Time: {edge['travel_time']}\n"
-                f"  Danger Score: {edge['danger_score']}\n"
-            )
+                details += (
+                    f"\n• {neighbour_name} ({neighbour})\n"
+                    f"  Distance: {edge['distance']}\n"
+                    f"  Travel Time: {edge['travel_time']}\n"
+                    f"  Danger Score: {edge['danger_score']}\n"
+                )
 
-    else:
-        details += "\nThis location has no open connections."
+        else:
+            details += "\nThis location has no open connections."
 
-    details_label.config(text=details)
+        details_label.config(text=details)
 
     # Create a separate canvas for the graph
     graph_canvas = tk.Canvas(
