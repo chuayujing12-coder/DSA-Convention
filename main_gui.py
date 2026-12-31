@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from pathlib import Path
+import math
 import time
 
 from data_loader import load_locations, load_trails
@@ -217,6 +218,107 @@ def page_title(title, description):
     ).pack(anchor="w", padx=20, pady=(0, 15))
 
 
+# -----------------------------
+# Graph visualization function
+# -----------------------------
+
+def draw_network_graph(canvas):
+    """Draw all locations and open trails on the canvas."""
+
+    canvas.delete("all")
+
+    width = canvas.winfo_width()
+    height = canvas.winfo_height()
+
+    if width < 100:
+        return
+
+    # Handle an empty dataset
+    if not locations:
+        canvas.create_text(
+            width / 2,
+            height / 2,
+            text="No locations available.",
+            font=("Arial", 14),
+            fill=TEXT
+        )
+        return
+
+    # Calculate the position of every location
+    center_x = width / 2
+    center_y = height / 2
+
+    radius = min(width, height) * 0.38
+
+    positions = {}
+    total_locations = len(locations)
+
+    for index, location in enumerate(locations):
+
+        angle = (
+            2 * math.pi * index / total_locations
+            - math.pi / 2
+        )
+
+        x = center_x + radius * math.cos(angle)
+        y = center_y + radius * math.sin(angle)
+
+        positions[location["location_id"]] = (x, y)
+
+    # Draw open trails first so that lines appear behind nodes
+    drawn_trails = set()
+
+    for source in graph:
+
+        for destination in graph[source]:
+
+            trail_key = frozenset((source, destination))
+
+            # Avoid drawing an undirected trail twice
+            if trail_key in drawn_trails:
+                continue
+
+            drawn_trails.add(trail_key)
+
+            x1, y1 = positions[source]
+            x2, y2 = positions[destination]
+
+            canvas.create_line(
+                x1, y1, x2, y2,
+                fill="#94A3B8",
+                width=2
+            )
+
+    # Draw all locations
+    for location in locations:
+
+        location_id = location["location_id"]
+        name = location["name"]
+
+        x, y = positions[location_id]
+
+        # Isolated locations have no open connections
+        if graph[location_id]:
+            node_color = TEAL
+        else:
+            node_color = "#94A3B8"
+
+        canvas.create_oval(
+            x - 18, y - 18,
+            x + 18, y + 18,
+            fill=node_color,
+            outline=NAVY,
+            width=2
+        )
+
+        canvas.create_text(
+            x,
+            y + 32,
+            text=f"{location_id} - {name}",
+            font=("Arial", 8),
+            fill=TEXT,
+            width=120
+        )
 # -----------------------------
 # Dataset management page
 # -----------------------------
@@ -442,6 +544,69 @@ def show_locations():
         )
 
     table.pack(fill="both", expand=True, padx=20, pady=10)
+    
+
+# -----------------------------
+# Graph Visualization Page
+# -----------------------------
+
+def show_graph_visualization():
+    clear_page()
+
+    page_title(
+        "Graph Visualization",
+        "View all convention locations and their open trail connections."
+    )
+
+    # Display network information
+    open_trails = sum(
+        1 for trail in trails
+        if trail["status"] == "open"
+    )
+
+    info_label = tk.Label(
+        main_area,
+        text=f"Total Locations: {len(locations)}"
+             f"     |     Open Trails: {open_trails}",
+        font=("Arial", 11, "bold"),
+        bg=BG,
+        fg=TEXT
+    )
+    info_label.pack(anchor="w", padx=20, pady=10)
+
+    # Create a separate canvas for the graph
+    graph_canvas = tk.Canvas(
+        main_area,
+        width=850,
+        height=550,
+        bg="#F8FAFC",
+        highlightthickness=1,
+        highlightbackground="#D5DDE5"
+    )
+    graph_canvas.pack(
+        fill="both",
+        expand=True,
+        padx=20,
+        pady=10
+    )
+
+    # Redraw the graph when the canvas size changes
+    graph_canvas.bind(
+        "<Configure>",
+        lambda event: draw_network_graph(graph_canvas)
+    )
+
+    # Legend
+    legend = tk.Label(
+        main_area,
+        text="● Connected Location     "
+             "● Isolated Location     "
+             "— Open Trail",
+        font=("Arial", 10),
+        bg=BG,
+        fg=TEXT
+    )
+    legend.pack(pady=10)
 
 
 # -----------------------------
