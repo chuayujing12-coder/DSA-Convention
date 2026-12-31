@@ -22,7 +22,7 @@ The application is divided into several Python modules. Each module has a specif
 | `searching.py` | Implements linear search and binary search for finding location records. |
 | `graph.py` | Constructs the graph using an adjacency list and manages trail status updates. |
 | `pathfinding.py` | Implements DFS, BFS, Dijkstra and path-cost calculation. |
-| `gui.py` | Provides a graphical user interface using Tkinter. |
+| `main_gui.py` | Provides a graphical user interface using Tkinter. |
 
 The data is first loaded from the CSV files through `data_loader.py`. The location and trail records are then passed to `graph.py` to construct the graph.
 
