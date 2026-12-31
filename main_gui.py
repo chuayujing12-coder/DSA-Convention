@@ -395,71 +395,74 @@ def draw_network_graph(
 
                 positions[location_id] = (x, y)
 
-        # Step 4: Identify trails in the selected route.
-        route_edges = set()
+    # Step 4: Identify trails in the selected route.
+    route_edges = set()
 
-        if highlighted_path:
-            for i in range(len(highlighted_path) - 1):
-                route_edges.add(
-                    frozenset((
-                    highlighted_path[i],
-                    highlighted_path[i + 1]
-            ))
-                )
-
-        # Draw open trails behind the nodes.
-        drawn_trails = set()
-        
-        for source in graph:
-            for destination in graph[source]:
-                trail_key = frozenset((source, destination))
-                if trail_key in drawn_trails:
-                    continue
-
-                drawn_trails.add(trail_key)
-                x1, y1 = positions[source]
-                x2, y2 = positions[destination]
-
-                if trail_key in route_edges:
-                    line_color = "#F59E0B"
-                    line_width = 5
-                else:
-                       line_color = "#94A3B8"
-                       line_width = 2
-                       
-                canvas.create_line(
-                    x1, y1, x2, y2,
-                    fill=line_color,
-                    width=line_width
-                    )
-
-        # Step 5: Draw all locations, including isolated locations.
-        for location in locations:
-
-            location_id = location["location_id"]
-            name = location["name"]
-
-            x, y = positions[location_id]
-
-            if graph[location_id]:
-               node_color = TEAL
-            else:
-               node_color = "#94A3B8"
-
-            canvas.create_oval(
-                    x - 18, y - 18,
-                    x + 18, y + 18,
-                    fill=node_color,
-                    outline=(
-                "#F59E0B"
-                if highlighted_path and location_id in highlighted_path
-                else NAVY
-            ),
-                width=4 if highlighted_path and location_id in highlighted_path else 2,
-                tags=("location_node", f"node_{location_id}")
+    if highlighted_path:
+        for i in range(len(highlighted_path) - 1):
+            route_edges.add(
+                frozenset((
+                highlighted_path[i],
+                highlighted_path[i + 1]
+        ))
             )
 
+    # Draw open trails behind the nodes.
+    drawn_trails = set()
+    
+    for source in graph:
+        for destination in graph[source]:
+            trail_key = frozenset((source, destination))
+            if trail_key in drawn_trails:
+                continue
 
+            drawn_trails.add(trail_key)
+            x1, y1 = positions[source]
+            x2, y2 = positions[destination]
+
+            if trail_key in route_edges:
+                line_color = "#F59E0B"
+                line_width = 5
+            else:
+                line_color = "#CBD5E1" if total <= 250 else "#64748B"
+                line_width = 2 if total <= 250 else 1
+                   
+            canvas.create_line(
+                x1, y1, x2, y2,
+                fill=line_color,
+                width=line_width
+                )
+
+    # Step 5: Draw all locations, including isolated locations.
+    for location in locations:
+
+        location_id = location["location_id"]
+        name = location["name"]
+
+        x, y = positions[location_id]
+
+        if graph[location_id]:
+           node_color = TEAL
+        else:
+           node_color = "#94A3B8"
+
+        node_radius = 18 if total <= 250 else 4
+
+        canvas.create_oval(
+            x - node_radius, y - node_radius,
+    x + node_radius, y + node_radius,
+                fill=node_color,
+                outline=(
+            "#F59E0B"
+            if highlighted_path and location_id in highlighted_path
+            else NAVY
+        ),
+            width=4 if highlighted_path and location_id in highlighted_path else 2,
+            tags=("location_node", f"node_{location_id}")
+        )
+
+
+        if total <= 250:
             canvas.create_text(
                 x,
                 y + 30,
@@ -467,16 +470,16 @@ def draw_network_graph(
                 font=("Arial", 8),
                 fill=TEXT,
                 width=120,
-            tags=("location_node", f"node_{location_id}")
-        )
-        # Make the location clickable
-            if on_node_click:
-                canvas.tag_bind(
-                f"node_{location_id}",
-                "<Button-1>",
-                lambda event, selected_id=location_id:
-                    on_node_click(selected_id)
+                tags=("location_node", f"node_{location_id}")
             )
+    # Make the location clickable
+        if on_node_click:
+            canvas.tag_bind(
+            f"node_{location_id}",
+            "<Button-1>",
+            lambda event, selected_id=location_id:
+                on_node_click(selected_id)
+        )
 
 # -----------------------------
 # Dataset management page
@@ -809,6 +812,40 @@ def show_graph_visualization():
         expand=True,
         padx=20,
         pady=10
+    )
+    
+        # Zoom in and out using Ctrl + Mouse Wheel
+    def zoom_graph(event):
+        if event.delta > 0:
+            factor = 1.1
+        else:
+            factor = 0.9
+
+        graph_canvas.scale(
+            "all",
+            event.x,
+            event.y,
+            factor,
+            factor
+        )
+
+        graph_canvas.configure(
+            scrollregion=graph_canvas.bbox("all")
+        )
+
+
+    graph_canvas.bind("<Control-MouseWheel>", zoom_graph)
+
+
+    # Pan the graph by holding the right mouse button and dragging
+    graph_canvas.bind(
+        "<ButtonPress-3>",
+        lambda event: graph_canvas.scan_mark(event.x, event.y)
+    )
+
+    graph_canvas.bind(
+        "<B3-Motion>",
+        lambda event: graph_canvas.scan_dragto(event.x, event.y, gain=1)
     )
 
     # Redraw the graph when the canvas size changes
@@ -1622,4 +1659,5 @@ navigation_button("Dataset Management", show_dataset_management)
 
 show_home()
 root.mainloop()
+
 
