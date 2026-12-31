@@ -942,7 +942,12 @@ def show_search_sort():
             f"Execution time: {elapsed:.8f} seconds "
             f"({elapsed * 1000:.5f} ms)\n\n"
         )
-        
+        # Display sorted records.
+        for record in result:
+            output.insert(
+                "end",
+                f"{record}\n"
+            )
         # Highlight BFS and Dijkstra routes.
 
 
