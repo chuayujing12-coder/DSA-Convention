@@ -10,7 +10,7 @@ A graph-based adventure application that simulates navigation within a fandom co
 - **Programming Language:** Python
 - **GUI Framework:** Tkinter
 
-![Fandom Convention Quest Dashboard](screenshots/Dashboard(2).png)
+![Fandom Convention Quest Dashboard](screenshots/Dashboard (2).png)
 
 ## Features
 
