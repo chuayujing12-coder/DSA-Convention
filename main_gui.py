@@ -369,10 +369,9 @@ def draw_network_graph(
                     forces[destination][0] -= fx
                     forces[destination][1] -= fy
 
-            # Step 3: Move nodes and gently pull them towards the centre.
-            temperature = 8 * (1 - iteration / iterations)
-
-            for location_id in location_ids:
+        # Step 3: Move nodes and gently pull them towards the centre.
+        temperature = 8 * (1 - iteration / iterations)
+        for location_id in location_ids:
 
                 x, y = positions[location_id]
 
@@ -396,86 +395,83 @@ def draw_network_graph(
 
                 positions[location_id] = (x, y)
 
-            # Step 4: Identify trails in the selected route.
-            route_edges = set()
+        # Step 4: Identify trails in the selected route.
+        route_edges = set()
 
-            if highlighted_path:
-                for i in range(len(highlighted_path) - 1):
-                    route_edges.add(
-                        frozenset((
-                highlighted_path[i],
-                highlighted_path[i + 1]
-                ))
+        if highlighted_path:
+            for i in range(len(highlighted_path) - 1):
+                route_edges.add(
+                    frozenset((
+                    highlighted_path[i],
+                    highlighted_path[i + 1]
+            ))
+                )
+
+        # Draw open trails behind the nodes.
+        drawn_trails = set()
+        
+        for source in graph:
+            for destination in graph[source]:
+                trail_key = frozenset((source, destination))
+                if trail_key in drawn_trails:
+                    continue
+
+                drawn_trails.add(trail_key)
+                x1, y1 = positions[source]
+                x2, y2 = positions[destination]
+
+                if trail_key in route_edges:
+                    line_color = "#F59E0B"
+                    line_width = 5
+                else:
+                       line_color = "#94A3B8"
+                       line_width = 2
+                       
+                canvas.create_line(
+                    x1, y1, x2, y2,
+                    fill=line_color,
+                    width=line_width
                     )
 
-            # Draw open trails behind the nodes.
-            drawn_trails = set()
+        # Step 5: Draw all locations, including isolated locations.
+        for location in locations:
 
-            for source in graph:
-                for destination in graph[source]:
+            location_id = location["location_id"]
+            name = location["name"]
 
-                    trail_key = frozenset((source, destination))
+            x, y = positions[location_id]
 
-                    if trail_key in drawn_trails:
-                        continue
+            if graph[location_id]:
+               node_color = TEAL
+            else:
+               node_color = "#94A3B8"
 
-                    drawn_trails.add(trail_key)
-
-                    x1, y1 = positions[source]
-                    x2, y2 = positions[destination]
-
-                    if trail_key in route_edges:
-                        line_color = "#F59E0B"
-                        line_width = 5
-                    else:
-                        line_color = "#94A3B8"
-                        line_width = 2
-
-                    canvas.create_line(
-                        x1, y1, x2, y2,
-                        fill=line_color,
-                        width=line_width
-                    )
-
-    # Step 5: Draw all locations, including isolated locations.
-    for location in locations:
-
-        location_id = location["location_id"]
-        name = location["name"]
-
-        x, y = positions[location_id]
-
-        if graph[location_id]:
-            node_color = TEAL
-        else:
-            node_color = "#94A3B8"
-
-        canvas.create_oval(
-            x - 18, y - 18,
-            x + 18, y + 18,
-            fill=node_color,
-            outline=(
+            canvas.create_oval(
+                    x - 18, y - 18,
+                    x + 18, y + 18,
+                    fill=node_color,
+                    outline=(
                 "#F59E0B"
                 if highlighted_path and location_id in highlighted_path
                 else NAVY
             ),
-            width=4 if highlighted_path and location_id in highlighted_path else 2,
-            tags=("location_node", f"node_{location_id}")
-        )
+                width=4 if highlighted_path and location_id in highlighted_path else 2,
+                tags=("location_node", f"node_{location_id}")
+            )
 
 
-        canvas.create_text(
-            x,
-            y + 30,
-            text=f"{location_id} - {name}",
-            font=("Arial", 8),
-            fill=TEXT,
-            width=120,
+            canvas.create_text(
+                x,
+                y + 30,
+                text=f"{location_id} - {name}",
+                font=("Arial", 8),
+                fill=TEXT,
+                width=120,
             tags=("location_node", f"node_{location_id}")
         )
         # Make the location clickable
-        if on_node_click:
-            canvas.tag_bind(
+            if on_node_click:
+                canvas.tag_bind(
                 f"node_{location_id}",
                 "<Button-1>",
                 lambda event, selected_id=location_id:
@@ -925,31 +921,7 @@ def show_search_sort():
     )
     output.pack(fill="both", expand=True, padx=20, pady=15)
     
-    # Graph showing the selected route
-    route_canvas = tk.Canvas(
-    main_area,
-    height=400,
-    bg="#F8FAFC",
-    highlightthickness=1,
-    highlightbackground="#D5DDE5"
-    )
-    route_canvas.pack(
-    fill="both",
-    expand=True,
-    padx=20,
-    pady=10
-    )
 
-    # Store the current route for canvas resizing.
-    current_path = []
-
-    route_canvas.bind(
-    "<Configure>",
-    lambda event: draw_network_graph(
-        route_canvas,
-        highlighted_path=current_path
-    )
-    )
 
     # Sorting function
     def run_sort():
@@ -972,18 +944,7 @@ def show_search_sort():
         )
         
         # Highlight BFS and Dijkstra routes.
-        if method in ("BFS", "Dijkstra") and path:
-            current_path[:] = path
-        else:
-            current_path.clear()
 
-        draw_network_graph(
-    route_canvas,
-    highlighted_path=current_path
-        )
-
-        for record in result:
-            output.insert("end", f"{record}\n")
 
     tk.Button(
         controls,
@@ -1144,8 +1105,34 @@ def show_routes():
     method_var.trace_add("write", lambda *_: update_weight_option())
     update_weight_option()
 
-    output = tk.Text(main_area, height=15, font=("Consolas", 10))
-    output.pack(fill="both", expand=True, padx=20, pady=15)
+    output = tk.Text(main_area, height=8, font=("Consolas", 10))
+    output.pack(fill="x", padx=20, pady=10)
+    
+        # Graph showing the selected route
+    route_canvas = tk.Canvas(
+        main_area,
+        height=400,
+        bg="#F8FAFC",
+        highlightthickness=1,
+        highlightbackground="#D5DDE5"
+    )
+    route_canvas.pack(
+        fill="both",
+        expand=True,
+        padx=20,
+        pady=10
+    )
+
+    # Store the current route for canvas resizing.
+    current_path = []
+
+    route_canvas.bind(
+        "<Configure>",
+        lambda event: draw_network_graph(
+            route_canvas,
+            highlighted_path=current_path
+        )
+    )
 
     def display_path(path):
         return " -> ".join(
@@ -1197,7 +1184,18 @@ def show_routes():
 
             output.delete("1.0", "end")
             output.insert("end", result)
+            
+            
+            # Highlight BFS and Dijkstra routes.
+            if method in ("BFS", "Dijkstra") and path:
+                current_path[:] = path
+            else:
+                current_path.clear()
 
+            draw_network_graph(
+                route_canvas,
+                highlighted_path=current_path
+            )
         except (ValueError, KeyError) as error:
             messagebox.showerror("Route error", str(error))
 
