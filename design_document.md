@@ -70,8 +70,8 @@ Example:
 
 The actual records are stored in two CSV files:
 
-- `Convention_locations.csv`: Stores location information.
-- `Convention_trails.csv`: Stores connections and travel information between locations.
+- `convention_locations.csv`: Stores location information.
+- `convention_trails.csv`: Stores connections and travel information between locations.
 
 Using dictionaries allows the application to access individual attributes through meaningful keys. Lists are used to store multiple records and support sorting, searching and graph construction.
 
