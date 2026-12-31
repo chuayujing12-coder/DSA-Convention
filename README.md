@@ -1,86 +1,94 @@
 # Six Degrees of Anything: Fandom Convention Quest
 
-A graph-based adventure application that simulates navigation within a fandom convention. Users can explore locations, search and sort records, visualize the convention network, and find routes using graph algorithms.
+A graph-based adventure application that helps users explore a fandom convention, search and sort location records, and find routes between locations using different graph algorithms.
 
-## Project Overview
+## Project at a Glance
 
 - **Course:** BWS21103 Data Structures and Algorithms
 - **Project:** Lost in the Wild
 - **Theme:** Fandom Convention Quest
-- **Programming Language:** Python
-- **GUI Framework:** Tkinter
+- **Team:** [Insert team members' names]
+- **Status:** Tested course project
 
 ![Fandom Convention Quest Dashboard](screenshots/Dashboard (2).png)
 
-## Features
+## What the System Does
 
-| Feature | Description |
-|---|---|
-| Dashboard | Displays application information and current dataset statistics. |
-| Explore Locations | Displays location records and their attributes. |
-| Search & Sort | Searches location records and sorts them using different algorithms. |
-| Route Finder | Uses DFS, BFS and Dijkstra to explore or calculate routes. |
-| Trail Management | Closes or reopens trails and updates the active graph. |
-| Graph Visualization | Displays the convention network and allows users to select locations to view their connections. |
-| Performance Analysis | Compares sorting and searching performance using execution time and key accesses. |
-| Dataset Management | Loads external CSV datasets or generates datasets containing 100, 1,000 or 10,000 locations. |
+Fandom Convention Quest simulates a convention environment where users navigate between different locations connected by trails.
 
-## Algorithms Implemented
+Users can explore location information, search for specific locations, sort location records, and find routes between destinations. The system also allows users to close or reopen trails to simulate changes in the available connections.
 
-| Algorithm | Purpose |
-|---|---|
-| Insertion Sort | Sorts location records using insertion sort. |
-| Merge Sort | Sorts location records using divide and conquer. |
-| Linear Search | Searches records sequentially for matching values. |
-| Binary Search | Searches sorted records for matching values. |
-| Depth-First Search (DFS) | Explores reachable locations using a stack. |
-| Breadth-First Search (BFS) | Finds a route with the fewest edges using a queue. |
-| Dijkstra's Algorithm | Finds a minimum-cost route based on distance, travel time or danger score. |
+The application provides the following features:
 
-### Data Structures
+1. **Dataset Management** – Load location and trail CSV files or generate new datasets containing 100, 1,000 or 10,000 locations.
+2. **Explore Locations** – Display available location records and their information.
+3. **Search and Sort** – Search location records using linear or binary search and organize records using insertion sort or merge sort.
+4. **Route Finder** – Explore reachable locations and find routes using DFS, BFS and Dijkstra's algorithm.
+5. **Trail Management** – Close or reopen trails and update the graph accordingly.
+6. **Performance Analysis** – Measure and compare the execution time of sorting and searching algorithms.
+
+## Algorithms in Action
+
+| Algorithm | Purpose in Our Project |
+| --- | --- | --- |
+| Insertion Sort | Sort location records using insertion sort. |
+| Merge Sort | Sort location records efficiently using divide and conquer. |
+| Linear Search | Find all exact matches by checking records sequentially. |
+| Binary Search | Find all exact matches in records sorted by the selected key. |
+| DFS | Explore locations reachable from a starting location. |
+| BFS | Find a route with the fewest connections (edges). |
+| Dijkstra | Find a minimum-cost route based on distance, travel time or danger score. |
+
+### Data Structures Used
 
 - **List:** Stores location records, trails and route results.
-- **Dictionary:** Stores location attributes and graph connections.
+- **Dictionary:** Stores record attributes and graph connections.
 - **Set:** Tracks visited locations.
 - **Stack:** Supports DFS traversal.
 - **Queue:** Supports BFS traversal.
 - **Priority Queue:** Supports Dijkstra's algorithm.
 
-The convention network is represented using an **undirected weighted adjacency list**. Every location is retained as a vertex, including isolated locations. Open trails are represented as connections between locations, while closed trails are excluded from the active graph.
+The convention trail network is represented using an undirected weighted adjacency list. Each open trail stores distance, travel time and danger score. Closed trails are excluded from the active graph.
 
-Each trail contains three weights:
-- Distance
-- Travel time
-- Danger score
+## How to Run
 
-## Graph Visualization
+### Requirements
 
-The Graph Visualization page provides an overview of the convention network.
+- Python 3
+- Tkinter (normally included with standard Python installations)
 
-- Displays locations as graph nodes.
-- Displays open trails as connections between nodes.
-- Allows users to click a location to view its details and connected locations.
-- Uses a force-directed layout for smaller datasets.
-- Uses a grid-based layout for larger datasets to reduce layout calculation costs.
+The project uses Python standard-library modules and does not require additional third-party packages.
 
-The Route Finder also displays the network and highlights the calculated BFS or Dijkstra route.
+### Steps
 
-## Dataset Management
+1. Download or clone the project repository.
+2. Extract the project ZIP file if necessary.
+3. Open the project folder in your Python IDE or terminal.
+4. Ensure that the `data` folder and the required CSV files are available.
+5. Run the graphical application:
 
-The application supports two ways to load data:
+```bash
+python main_gui.py
+```
 
-1. **Load CSV files:** Select a location CSV file and a trail CSV file.
-2. **Generate a dataset:** Generate and automatically load a matching location and trail dataset.
+6. The Fandom Convention Quest application will open. Select a feature from the navigation menu.
 
-Supported generated dataset sizes:
+**Important:** Run the application from the project folder containing `main_gui.py` so that the relative project data structure remains accessible.
 
-| Dataset | Locations | Trails |
-|---|---:|---:|
+## Dataset Generation
+
+The project includes a dataset generator in `dataset_generator.py`.
+
+The `generate_dataset()` function generates matching location and trail CSV files for three supported dataset sizes.
+
+| Dataset size | Number of locations | Number of trails |
 | Small | 100 | 200 |
 | Medium | 1,000 | 2,000 |
 | Large | 10,000 | 20,000 |
 
-The dataset generator uses a fixed random seed (`42`) by default to support reproducible experiments. It creates an open connected backbone and adds extra connections to provide alternative routes.
+The generator uses a fixed random seed by default to produce reproducible datasets.
+
+The first set of trails creates an open connected backbone. Additional trails provide alternative connections and may be open or closed.
 
 Generated files are saved in:
 
@@ -99,121 +107,59 @@ locations_10000.csv
 trails_10000.csv
 ```
 
-## Project Structure
+Users can generate and load a dataset through the Dataset Management page.
 
-```text
-DSAA/
-│
-├── data/
-│   ├── convention_locations.csv
-│   ├── convention_trails.csv
-│   └── generated/
-│
-├── screenshots/
-│
-├── data_loader.py
-├── dataset_generator.py
-├── sorting.py
-├── searching.py
-├── graph.py
-├── pathfinding.py
-├── main.py
-├── main_gui.py
-│
-├── README.md
-├── design_document.md
-├── testing.md
-└── expedition_log.md
-```
+## Results and Evidence
 
-## How to Run
+The application includes performance measurements for comparing sorting and searching algorithms.
 
-### Requirements
+Execution time is measured using Python's `time.perf_counter()`.
 
-- Python 3
-- Tkinter (normally included with standard Python installations)
-
-The application uses Python standard-library modules and does not require additional third-party packages.
-
-### Installation and Execution
-
-1. Clone or download this repository.
-2. Open the project folder in a Python IDE or terminal.
-3. Ensure the `data` folder contains the required CSV files.
-4. Run the graphical application:
-
-```bash
-python main_gui.py
-```
-
-To run the console version:
-
-```bash
-python main.py
-```
-
-Run the commands from the project folder so that the relative data paths are available.
-
-## Performance Analysis
-
-The application includes performance comparisons for:
+The performance experiment compares:
 
 - Insertion Sort and Merge Sort.
 - Linear Search and Binary Search.
 - Dataset sizes of 100, 1,000 and 10,000 records.
 
-Execution time is measured using Python's `time.perf_counter()`. The performance page also displays recorded key accesses.
-
-### Recorded Sorting Results
-
-| Dataset Size | Insertion Sort (s) | Merge Sort (s) |
-|---:|---:|---:|
-| 100 | 0.000833 | 0.000281 |
-| 1,000 | 0.050221 | 0.003403 |
-| 10,000 | 5.202157 | 0.040788 |
-
-### Recorded Searching Results
-
-| Dataset Size | Linear Search (s) | Binary Search (s) |
-|---:|---:|---:|
-| 100 | 0.000027 | 0.000010 |
-| 1,000 | 0.000159 | 0.000036 |
-| 10,000 | 0.001287 | 0.000240 |
-
 ### Performance Findings
 
-- Merge Sort performed better than Insertion Sort as dataset size increased.
-- Binary Search required fewer key accesses than Linear Search in the recorded experiments.
-- Binary Search requires the records to be sorted by the selected search key before searching.
+[Insert actual measured results, including the algorithm, dataset size and execution time with units.]
 
-Execution times may vary depending on hardware and background processes.
+### Functional Testing
 
-## Testing
+[Insert evidence of a route changing after a trail is closed or reopened.]
 
-Testing covers:
+### Screenshots
 
-- CSV loading and data validation.
-- Sorting and searching algorithms.
-- DFS, BFS and Dijkstra route calculations.
-- Trail closing and reopening.
-- Graph visualization and route highlighting.
-- GUI navigation and functionality.
-- Edge cases such as empty searches, isolated locations and unreachable destinations.
-- Performance comparisons using different dataset sizes.
+- [Dashboard](screenshots/Dashboard (2).png)
+- [Location Display](screenshots/Display (2).png)
+- [Search and Sort](screenshots/Search&Sort.png)
+- [Route Finder](screenshots/Route Finder.png)
+- [Trail Management](screenshots/Trail_Management (2).png)
+- [Performance Analysis](screenshots/Analysis.png)
 
-Refer to [Testing Document](testing.md) for the detailed test cases and recorded results.
+## Individual Contributions
 
-## Project Documentation
-
-- [Design Document](design_document.md)
-- [Testing Document](testing.md)
-- [Expedition Log](expedition_log.md)
+| Member | Contribution | Evidence |
+|---|---|---|
+| Member 1: [Name] | [Describe actual documentation and project responsibilities.] | [Insert evidence or file reference] |
+| Member 2: [Name] | [Describe actual documentation and project responsibilities.] | [Insert evidence or file reference] |
+| Member 3: [Name] | [Describe actual programming and testing responsibilities.] | [Insert evidence or file reference] |
+| Member 4: [Name] | [Describe actual programming and integration responsibilities.] | [Insert evidence or file reference] |
 
 ## AI Use and Acknowledgements
 
-AI assistance, including ChatGPT, was used during parts of the project for implementation guidance, debugging, GUI development and documentation preparation.
+AI assistance, including ChatGPT, was used during parts of the project for algorithm implementation guidance, debugging, graphical interface development and documentation preparation.
 
-The team reviewed, modified and tested the suggested implementations. Team members remain responsible for understanding the integrated system, explaining the algorithms and verifying the correctness of the final application.
+The team reviewed, modified and tested the suggested implementations. For example, an initial GUI layout caused overlapping components. The team identified the layout issue, reorganized the interface and tested the corrected version.
+
+All team members remain responsible for understanding the integrated system, explaining the implemented algorithms and verifying the correctness of the final application.
+
+Further details of project decisions and AI assistance are recorded in:
+
+[Read the Expedition Log](expedition_log.md)
+
+[Read the Design Document](design_document.md)
 
 ---
 
