@@ -5,10 +5,10 @@
 
 ## Team
 
-- Member 1: [CHUA YU JING]
+- Member 1: 
 - Member 2: [Name]
-- Member 3: [Name]
-- Member 4: [Name]
+- Member 3: [MUHAMMAD HAKIMI BIN ZULFAHMI]
+- Member 4: [CHUA YU JING]
 
 ## 1. Module Responsibilities
 
