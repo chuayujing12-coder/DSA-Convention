@@ -202,10 +202,10 @@ Overall, the functional tests confirmed that the main application features opera
 
 | Member | Contribution | Evidence |
 |---|---|---|
-| Member 1: [AHMAD HAFIZULAZMI BIN HASHIM] | Implemented CSV loading and dataset generation. | `data_loader.py`, `dataset_generator.py`, and generated dataset screenshots. |
-| Member 2: [MUHAMMAD HAKIMI BIN ZULFAHMI] | Implemented and tested sorting and searching algorithms. | `sorting.py`, `searching.py`, and performance analysis screenshots. |
-| Member 3: [MUHAMMAD ANIQ ILYAS BIN MOHAMMED YUSSOP] | Implemented graph representation, traversal and pathfinding algorithms. | `graph.py`, `pathfinding.py`, and route calculation screenshots. |
-| Member 4: [CHUA YU JING] | Developed the graphical interface and integrated the application features. | `main_gui.py` and GUI screenshots. |
+| Member 1: [AHMAD HAFIZULAZMI BIN HASHIM] |Implemented data loading and dataset generation. Responsible for preparing location and trail data and supporting different dataset sizes. | `data_loader.py`, `dataset_generator.py`; [Data Loader](screenshots/Data_loader.png), [Dataset Generator](screenshots/dataset_generator.png), [Dataset Management](screenshots/Dataset_Management.png). |
+| Member 2: [MUHAMMAD HAKIMI BIN ZULFAHMI] | Implemented and tested sorting and searching algorithms. |`sorting.py`, `searching.py`; [Sorting](screenshots/sorting.png), [Searching](screenshots/searching.png), [Search and Sort](screenshots/Search&Sort.png), [Performance Analysis](screenshots/Analysis.png). |
+| Member 3: [MUHAMMAD ANIQ ILYAS BIN MOHAMMED YUSSOP] | Designed the undirected weighted adjacency-list graph and implemented graph traversal and pathfinding algorithms, including DFS, BFS and Dijkstra's algorithm. | `graph.py`, `pathfinding.py`; [Graph Visualization](screenshots/graph.png), [Pathfinding](screenshots/pathfinding.png), [Route Finder](screenshots/RouteFinder.png). |
+| Member 4: [CHUA YU JING] | Developed the Tkinter graphical user interface and integrated the application features, including route finding, trail management, dataset management and performance analysis. | `main_gui.py`, `main.py`; [Main GUI](screenshots/main_gui.png), [Dashboard](screenshots/Dashboard.png), [Trail Management](screenshots/Trail_Management.png), [Route Finder](screenshots/RouteFinder.png). |
 
 ## AI Use and Acknowledgements
 
