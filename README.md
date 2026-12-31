@@ -30,7 +30,7 @@ The application provides the following features:
 ## Algorithms in Action
 
 | Algorithm | Purpose in Our Project |
-| --- | --- | --- |
+|---|---|
 | Insertion Sort | Sort location records using insertion sort. |
 | Merge Sort | Sort location records efficiently using divide and conquer. |
 | Linear Search | Find all exact matches by checking records sequentially. |
@@ -74,14 +74,14 @@ python main_gui.py
 6. The Fandom Convention Quest application will open. Select a feature from the navigation menu.
 
 **Important:** Run the application from the project folder containing `main_gui.py` so that the relative project data structure remains accessible.
-
 ## Dataset Generation
 
 The project includes a dataset generator in `dataset_generator.py`.
 
 The `generate_dataset()` function generates matching location and trail CSV files for three supported dataset sizes.
 
-| Dataset size | Number of locations | Number of trails |
+| Dataset Size | Number of Locations | Number of Trails |
+|---|---:|---:|
 | Small | 100 | 200 |
 | Medium | 1,000 | 2,000 |
 | Large | 10,000 | 20,000 |
@@ -123,11 +123,71 @@ The performance experiment compares:
 
 ### Performance Findings
 
-[Insert actual measured results, including the algorithm, dataset size and execution time with units.]
+The application was tested using three dataset sizes: 100, 1,000 and 10,000 records. Execution time was measured using Python's `time.perf_counter()`.
+
+**Sorting Performance**
+
+| Dataset Size | Insertion Sort (seconds) | Merge Sort (seconds) |
+|---:|---:|---:|
+| 100 | 0.000833 | 0.000281 |
+| 1,000 | 0.050221 | 0.003403 |
+| 10,000 | 5.202157 | 0.040788 |
+
+**Searching Performance**
+
+| Dataset Size | Linear Search (seconds) | Binary Search (seconds) |
+|---:|---:|---:|
+| 100 | 0.000027 | 0.000010 |
+| 1,000 | 0.000159 | 0.000036 |
+| 10,000 | 0.001287 | 0.000240 |
+
+**Analysis:**
+
+- Merge Sort performed better than Insertion Sort as the dataset size increased. For 10,000 records, Merge Sort took approximately 0.041 seconds, while Insertion Sort took approximately 5.202 seconds.
+- Binary Search was faster than Linear Search in all three recorded experiments.
+- Binary Search requires the records to be sorted according to the selected search key before searching.
+- The results demonstrate that algorithm efficiency becomes increasingly important when processing larger datasets.
+
+Execution times may vary depending on hardware specifications and background processes.
 
 ### Functional Testing
 
-[Insert evidence of a route changing after a trail is closed or reopened.]
+Functional testing was conducted to verify the main features of the Fandom Convention Quest application.
+
+The following tests demonstrate the expected behaviour of the system:
+
+| Test | Functionality | Expected Result | Actual Result |
+|---|---|---|---|
+| 1 | Load location and trail CSV files | Location and trail records are loaded successfully. | Both datasets were loaded successfully. |
+| 2 | Generate a dataset | The system generates matching location and trail CSV files for the selected dataset size. | Datasets of 100, 1,000 and 10,000 locations were generated successfully. |
+| 3 | Sorting | Location records are displayed in the selected sorting order. | Insertion Sort and Merge Sort sorted the records correctly. |
+| 4 | Searching | Matching location records are returned. | Linear Search and Binary Search returned the expected matching records. |
+| 5 | DFS | Reachable locations are explored from the starting location. | Reachable locations were displayed correctly. |
+| 6 | BFS | A route with the fewest connections is returned. | The route with the fewest edges was returned correctly. |
+| 7 | Dijkstra | A minimum-cost route is calculated using the selected weight. | The route and total cost were displayed correctly. |
+| 8 | Close a trail | The selected trail is removed from the active graph. | The trail was successfully closed and excluded from route calculations. |
+| 9 | Reopen a trail | The selected trail is restored to the active graph. | The trail was successfully reopened and restored to route calculations. |
+| 10 | Graph Visualization | Locations and open trail connections are displayed. | The graph and location details were displayed correctly. |
+
+**Trail Management Testing**
+
+Trail management was tested by changing a trail's status between open and closed.
+
+When a trail was closed, the connection was removed from the active graph. Consequently, route calculations could no longer use that connection. When the trail was reopened, the connection became available again.
+
+This confirms that changes in trail status affect the graph and its route calculations.
+
+**Edge Case Testing**
+
+The application was also tested with several special conditions:
+
+- Searching for a nonexistent location returned no matching records.
+- Searching an empty dataset returned an empty result without errors.
+- Selecting the same starting and destination location returned a zero-cost route in Dijkstra's algorithm.
+- Attempting to find a route between disconnected locations correctly reported that no route was available.
+- Performing DFS from an isolated location returned only the starting location.
+
+Overall, the functional tests confirmed that the main application features operated as expected under the tested conditions.
 
 ### Screenshots
 
@@ -142,10 +202,10 @@ The performance experiment compares:
 
 | Member | Contribution | Evidence |
 |---|---|---|
-| Member 1: [Name] | [Describe actual documentation and project responsibilities.] | [Insert evidence or file reference] |
-| Member 2: [Name] | [Describe actual documentation and project responsibilities.] | [Insert evidence or file reference] |
-| Member 3: [Name] | [Describe actual programming and testing responsibilities.] | [Insert evidence or file reference] |
-| Member 4: [Name] | [Describe actual programming and integration responsibilities.] | [Insert evidence or file reference] |
+| Member 1: [AHMAD HAFIZULAZMI BIN HASHIM] | Implemented CSV loading and dataset generation. | `data_loader.py`, `dataset_generator.py`, and generated dataset screenshots. |
+| Member 2: [MUHAMMAD HAKIMI BIN ZULFAHMI] | Implemented and tested sorting and searching algorithms. | `sorting.py`, `searching.py`, and performance analysis screenshots. |
+| Member 3: [MUHAMMAD ANIQ ILYAS BIN MOHAMMED YUSSOP] | Implemented graph representation, traversal and pathfinding algorithms. | `graph.py`, `pathfinding.py`, and route calculation screenshots. |
+| Member 4: [CHUA YU JING] | Developed the graphical interface and integrated the application features. | `main_gui.py` and GUI screenshots. |
 
 ## AI Use and Acknowledgements
 
