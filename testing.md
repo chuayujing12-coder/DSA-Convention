@@ -108,7 +108,7 @@ The following screenshots provide evidence of the application's functionality.
 |- [Dashboard](screenshots/Dashboard.png)| Main dashboard showing application statistics |
 | - [Location Display](screenshots/Display.png)| Location records displayed in the GUI |
 |- [Search and Sort](screenshots/Search&Sort.png)| Sorting and searching functionality |
-|- [Route Finder](screenshots/RouteFinder.png)| DFS and BFS route exploration |
+|- [BFS](screenshots/BFS.png)| DFS and BFS route exploration |
 |- [Route Finder](screenshots/RouteFinder.png)| Dijkstra route calculation |
 |- [Trail Management](screenshots/Trail_Management.png)| Trail status management |
 | - [Performance Analysis](screenshots/Analysis.png)| Performance analysis tables and charts |
