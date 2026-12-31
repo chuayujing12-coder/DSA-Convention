@@ -10,7 +10,7 @@ A graph-based adventure application that helps users explore a fandom convention
 - **Team:** [Insert team members' names]
 - **Status:** Tested course project
 
-![Fandom Convention Quest Dashboard](screenshots/Dashboard (2).png)
+![Fandom Convention Quest Dashboard](screenshots/Dashboard.png)
 
 ## What the System Does
 
@@ -131,11 +131,11 @@ The performance experiment compares:
 
 ### Screenshots
 
-- [Dashboard](screenshots/Dashboard (2).png)
-- [Location Display](screenshots/Display (2).png)
+- [Dashboard](screenshots/Dashboard.png)
+- [Location Display](screenshots/Display.png)
 - [Search and Sort](screenshots/Search&Sort.png)
-- [Route Finder](screenshots/Route Finder.png)
-- [Trail Management](screenshots/Trail_Management (2).png)
+- [Route Finder](screenshots/RouteFinder.png)
+- [Trail Management](screenshots/Trail_Management.png)
 - [Performance Analysis](screenshots/Analysis.png)
 
 ## Individual Contributions
