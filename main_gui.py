@@ -223,7 +223,7 @@ def page_title(title, description):
 # Graph visualization function
 # -----------------------------
 
-def draw_network_graph(canvas, on_node_click=None):
+def draw_network_graph(canvas, on_node_click=None,highlighted_path=None):
     """Draw the convention network using a force-directed layout."""
 
     canvas.delete("all")
@@ -393,29 +393,46 @@ def draw_network_graph(canvas, on_node_click=None):
 
                 positions[location_id] = (x, y)
 
-    # Step 4: Draw open trails behind the nodes.
-    drawn_trails = set()
+            # Step 4: Identify trails in the selected route.
+            route_edges = set()
 
-    for source in graph:
+            if highlighted_path:
+                for i in range(len(highlighted_path) - 1):
+                    route_edges.add(
+                        frozenset((
+                            highlighted_path[i],
+                            highlighted_path[i + 1]
+                        ))
+                    )
 
-        for destination in graph[source]:
+            # Draw open trails behind the nodes.
+            drawn_trails = set()
 
-            trail_key = frozenset((source, destination))
+            for source in graph:
+                for destination in graph[source]:
 
-            if trail_key in drawn_trails:
-                continue
+                    trail_key = frozenset((source, destination))
 
-            drawn_trails.add(trail_key)
+                    if trail_key in drawn_trails:
+                        continue
 
-            x1, y1 = positions[source]
-            x2, y2 = positions[destination]
+                    drawn_trails.add(trail_key)
 
-            canvas.create_line(
-                x1, y1, x2, y2,
-                fill="#94A3B8",
-                width=2
-            )
+                    x1, y1 = positions[source]
+                    x2, y2 = positions[destination]
 
+                    if trail_key in route_edges:
+                        line_color = "#F59E0B"
+                        line_width = 5
+                    else:
+                        line_color = "#94A3B8"
+                        line_width = 2
+
+                    canvas.create_line(
+                        x1, y1, x2, y2,
+                        fill=line_color,
+                        width=line_width
+                    )
     # Step 5: Draw all locations, including isolated locations.
     for location in locations:
 
@@ -433,8 +450,12 @@ def draw_network_graph(canvas, on_node_click=None):
             x - 18, y - 18,
             x + 18, y + 18,
             fill=node_color,
-            outline=NAVY,
-            width=2,
+            outline=(
+                "#F59E0B"
+                if highlighted_path and location_id in highlighted_path
+                else NAVY
+            ),
+            width=4 if highlighted_path and location_id in highlighted_path else 2,,
             tags=("location_node", f"node_{location_id}")
         )
 
@@ -900,6 +921,32 @@ def show_search_sort():
     )
     output.pack(fill="both", expand=True, padx=20, pady=15)
 
+                # Graph showing the selected route
+            route_canvas = tk.Canvas(
+    main_area,
+    height=400,
+    bg="#F8FAFC",
+    highlightthickness=1,
+    highlightbackground="#D5DDE5"
+            )
+            route_canvas.pack(
+    fill="both",
+    expand=True,
+                padx=20,
+                pady=10
+            )
+
+            # Store the current route for canvas resizing.
+            current_path = []
+
+            route_canvas.bind(
+                "<Configure>",
+                    lambda event: draw_network_graph(
+                    route_canvas,
+                    highlighted_path=current_path
+                )
+            )
+
     # Sorting function
     def run_sort():
         start_time = time.perf_counter()
@@ -918,6 +965,17 @@ def show_search_sort():
             f"Dataset size: {len(locations):,} locations\n"
             f"Execution time: {elapsed:.8f} seconds "
             f"({elapsed * 1000:.5f} ms)\n\n"
+        )
+        
+        # Highlight BFS and Dijkstra routes.
+        if method in ("BFS", "Dijkstra") and path:
+            current_path[:] = path
+        else:
+            current_path.clear()
+
+        draw_network_graph(
+            route_canvas,
+    highlighted_path=current_path
         )
 
         for record in result:
